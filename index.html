@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,9 @@
   <style>
     :root {
       --primary: #2874f0;
+      --primary-dark: #1d5fd0;
       --accent: #fb641b;
+      --yellow: #ffe500;
       --bg: #f1f3f6;
       --card: #ffffff;
       --text: #1f2937;
@@ -18,30 +20,40 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
+
     header.top-bar {
       position: sticky; top: 0; z-index: 100;
       background: var(--primary); color: #fff; padding: 10px 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand-box { display: flex; align-items: center; gap: 8px; }
-    .brand-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .brand-logo-badge {
+      width: 34px; height: 34px; border-radius: 8px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2); flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: 0.2px; }
+    .brand-sub { display: block; font-size: 10px; color: var(--yellow); font-weight: 700; font-style: italic; }
     .icon-btn, .pill-btn {
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .icon-btn:hover, .pill-btn:hover { background: rgba(255,255,255,0.26); }
+
     .search-wrap {
       display: flex; gap: 6px; margin-top: 8px; background: #fff; padding: 6px;
-      border-radius: 8px; align-items: center; flex-wrap: wrap;
+      border-radius: 6px; align-items: center; flex-wrap: wrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
     }
     .search-wrap input {
       flex: 1; min-width: 140px; border: none; outline: none; font-size: 14px; padding: 6px 8px; color: var(--text);
     }
     .s-btn {
       background: #eef4ff; color: var(--primary); border: none; border-radius: 6px;
-      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
     .menu-drawer {
       display: none; background: #fff; color: var(--text); border-bottom: 1px solid var(--border);
       padding: 10px 12px; gap: 8px; flex-wrap: wrap;
@@ -51,6 +63,7 @@
       background: #f8fafc; border: 1px solid var(--border); border-radius: 6px;
       padding: 7px 12px; font-size: 13px; cursor: pointer; font-weight: 600;
     }
+
     .sub-strip {
       background: #fff; border-bottom: 1px solid var(--border); padding: 8px 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -58,34 +71,54 @@
     }
     .user-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
     .user-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #dbeafe; }
+
     .cat-tabs {
       display: flex; gap: 6px; padding: 10px 12px; overflow-x: auto; background: #fff;
       border-bottom: 1px solid var(--border);
     }
     .tab-btn {
       border: 1px solid var(--border); background: #f9fafb; color: var(--text);
-      padding: 7px 12px; border-radius: 20px; font-size: 13px; font-weight: 600;
+      padding: 7px 12px; border-radius: 20px; font-size: 13px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .container { max-width: 1180px; margin: 12px auto; padding: 0 12px 40px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .section { display: none; }
     .section.active { display: block; }
+
+    .deal-banner {
+      background: linear-gradient(90deg, #1d5fd0 0%, #2874f0 65%, #3b82f6 100%);
+      color: #fff; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .deal-tag {
+      background: var(--yellow); color: #111827; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 4px;
+    }
     .grid-mini {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px;
     }
     .mini-card {
-      border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #fcfcfd;
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
     }
-    .mini-card img { width: 100%; height: 84px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
-    .mini-title { font-size: 13px; font-weight: 700; margin: 0; word-break: break-word; }
-    .mini-price { font-size: 12px; color: var(--success); font-weight: 700; }
+    .mini-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+    .mini-card img {
+      width: 100%; height: 104px; object-fit: cover; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #f1f5f9;
+    }
+    .mini-title { font-size: 13px; font-weight: 700; margin: 2px 0 0; word-break: break-word; }
+    .price-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mini-price { font-size: 14px; color: #111827; font-weight: 800; }
     .mini-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    .off-badge { font-size: 11px; color: var(--success); font-weight: 700; }
+
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .col { flex: 1; min-width: 155px; }
     input, select, textarea {
@@ -94,13 +127,14 @@
     }
     label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px; color: #374151; }
     .btn {
-      border: none; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 600;
+      border: none; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700;
       cursor: pointer; background: var(--primary); color: #fff;
     }
     .btn-orange { background: var(--accent); color: #fff; }
     .btn-green { background: var(--success); color: #fff; }
     .btn-red { background: var(--danger); color: #fff; }
     .btn-light { background: #f3f4f6; color: var(--text); border: 1px solid var(--border); }
+
     .summary-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
       margin-bottom: 10px;
@@ -110,6 +144,11 @@
     }
     .stat-label { font-size: 11px; color: var(--muted); }
     .stat-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .entry-row {
+      padding: 8px 4px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px;
+    }
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
       z-index: 200; align-items: center; justify-content: center; padding: 12px;
@@ -124,7 +163,6 @@
       header.top-bar, .menu-drawer, .sub-strip, .cat-tabs, .no-print, .modal-backdrop { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #ccc; }
-      .print-only-hide { display: none !important; }
     }
   </style>
 </head>
@@ -133,30 +171,37 @@
 <header class="top-bar">
   <div class="top-row">
     <div class="brand-box">
+      <span class="brand-logo-badge" title="Giyan digital book">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="#2874f0"/>
+          <path d="M7 8h10M7 12h10M7 16h6" stroke="#ffe500" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1 class="brand-title" id="appTitle">Giyan digital book</h1>
+        <span class="brand-sub">Smart Khata & Store</span>
+      </div>
       <button class="icon-btn" onclick="toggleMenu()">☰ Menu</button>
-      <h1 class="brand-title" id="appTitle">Giyan digital book</h1>
     </div>
     <div class="row">
       <button class="pill-btn" onclick="toggleLang()" id="langBtn">English / हिंदी</button>
       <button class="pill-btn" onclick="detectLocation()" id="locBtn">📍 Location</button>
-      <button class="pill-btn" onclick="openAuthModal()" id="authBtn">👤 Sign Up / Login</button>
+      <button class="pill-btn" id="my-login-button" onclick="openAuthModal()">👤 Sign Up / Login</button>
     </div>
   </div>
 
-  <!-- Ek hi Unified Search Bar (Type + Bolkar + Camera Scan) -->
   <div class="search-wrap">
     <select id="scanTarget" style="width:auto; padding:6px 8px; font-size:12px;">
       <option value="ration">Scan → Ration</option>
       <option value="loan">Scan → Loan</option>
     </select>
-    <input type="text" id="globalSearch" placeholder="Search / बोलकर खोजें / Scan..." oninput="handleGlobalSearch()" />
+    <input type="text" id="globalSearch" placeholder="Search Ration, Fashion, items... / बोलकर खोजें / Scan..." oninput="handleGlobalSearch()" />
     <button class="s-btn" onclick="startVoiceSearch()">🎤 Bolkar</button>
     <button class="s-btn" onclick="document.getElementById('cameraScanInput').click()">📷 Scan</button>
     <input type="file" id="cameraScanInput" accept="image/*" capture="environment" style="display:none" onchange="handleCameraScan(event)" />
   </div>
 </header>
 
-<!-- Menu Bar Drawer -->
 <div class="menu-drawer" id="menuDrawer">
   <button class="menu-item-btn" onclick="openModal('aboutModal')">ℹ️ About</button>
   <button class="menu-item-btn" onclick="openModal('complaintModal')">📝 Complaint</button>
@@ -170,7 +215,6 @@
   <div id="userStatusDisplay">Status: Guest (Login required for Print Out)</div>
 </div>
 
-<!-- Main Category Tabs -->
 <div class="cat-tabs">
   <button class="tab-btn active" onclick="switchTab('catalogue', this)">🛒 Ration & Fashion</button>
   <button class="tab-btn" onclick="switchTab('loan', this)">🏦 Loan Khata</button>
@@ -182,8 +226,15 @@
 
 <div class="container">
 
-  <!-- 1. RATION & FASHION SECTION -->
   <section class="section active" id="sec-catalogue">
+    <div class="deal-banner">
+      <div>
+        <span class="deal-tag">GIYAN SUPER STORE</span>
+        <strong style="margin-left:6px; font-size:14px;">Ration & Fashion Catalogue</strong>
+      </div>
+      <div style="font-size:12px;">Har item par photo, rate, aur cut MRP available</div>
+    </div>
+
     <div class="card" id="selectedCartCard">
       <div class="row" style="justify-content:space-between;">
         <strong>🧺 Selected List Card (ऊपर चुनी हुई लिस्ट)</strong>
@@ -232,7 +283,6 @@
     </div>
   </section>
 
-  <!-- 2. LOAN KHATA SECTION -->
   <section class="section" id="sec-loan">
     <div class="summary-bar">
       <div class="stat-box"><div class="stat-label">Total Loan</div><div class="stat-val" id="loanTotalSum">₹0</div></div>
@@ -278,7 +328,6 @@
     </div>
   </section>
 
-  <!-- 3. INCOME SECTION -->
   <section class="section" id="sec-income">
     <div class="card">
       <h3>Income Entry</h3>
@@ -303,7 +352,6 @@
     <div class="card" id="incomeList"></div>
   </section>
 
-  <!-- 4. KHARCH SECTION -->
   <section class="section" id="sec-kharch">
     <div class="card">
       <h3>Kharch (Expense) Entry</h3>
@@ -327,7 +375,6 @@
     <div class="card" id="kharchList"></div>
   </section>
 
-  <!-- 5. LIC POLICY SECTION -->
   <section class="section" id="sec-lic">
     <div class="card">
       <h3>LIC Policy Registration</h3>
@@ -345,7 +392,6 @@
     <div class="card" id="licList"></div>
   </section>
 
-  <!-- 6. BANK / UPI / CREDIT CARD SECTION -->
   <section class="section" id="sec-bank">
     <div class="card">
       <h3>Bank / UPI / Credit Card</h3>
@@ -380,7 +426,6 @@
 
 </div>
 
-<!-- SIGN UP / LOGIN MODAL (Google + Gmail ID + Photo + OTP) -->
 <div class="modal-backdrop" id="authModal">
   <div class="modal-box">
     <h3>Sign Up / Login (Google & Gmail ID + Photo)</h3>
@@ -402,10 +447,17 @@
   </div>
 </div>
 
-<!-- ABOUT MODAL -->
 <div class="modal-backdrop" id="aboutModal">
   <div class="modal-box">
-    <h3>About — Giyan digital book</h3>
+    <div class="row" style="margin-bottom:8px;">
+      <span class="brand-logo-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="#2874f0"/>
+          <path d="M7 8h10M7 12h10M7 16h6" stroke="#ffe500" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h3 style="margin:0;">About — Giyan digital book</h3>
+    </div>
     <p><strong>Mobile:</strong> 7091170745, 7209069200</p>
     <p><strong>WhatsApp:</strong> 7091170745</p>
     <p><strong>WhatsApp Link:</strong> <a href="https://wa.me/917209069200" target="_blank">https://wa.me/917209069200</a></p>
@@ -415,7 +467,6 @@
   </div>
 </div>
 
-<!-- COMPLAINT MODAL -->
 <div class="modal-backdrop" id="complaintModal">
   <div class="modal-box">
     <h3>Complaint / Shikayat</h3>
@@ -428,7 +479,6 @@
   </div>
 </div>
 
-<!-- GROUPS MODAL -->
 <div class="modal-backdrop" id="groupsModal">
   <div class="modal-box">
     <h3>Groups (Separate Lists)</h3>
@@ -439,7 +489,6 @@
   </div>
 </div>
 
-<!-- AI HELP MODAL -->
 <div class="modal-backdrop" id="aiHelpModal">
   <div class="modal-box">
     <h3>AI Help (Message & Voice)</h3>
@@ -455,7 +504,6 @@
   </div>
 </div>
 
-<!-- OWNER PANEL MODAL (PIN: 70911) -->
 <div class="modal-backdrop" id="ownerModal">
   <div class="modal-box">
     <h3>Owner Panel (PIN: 70911)</h3>
@@ -467,7 +515,21 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA9TIEtIYwDutkw35CFUZFyRd01a6g8wnc",
@@ -482,20 +544,103 @@
   const app = initializeApp(firebaseConfig);
   getAnalytics(app);
   const auth = getAuth(app);
-  const googleProvider = new GoogleAuthProvider();
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  let activeUid = null;
+
+  async function loadCloudState(uid) {
+    try {
+      const snap = await getDoc(doc(db, "users", uid, "appData", "giyan_digital_book"));
+      if (snap.exists() && snap.data().state && typeof window.applyCloudState === "function") {
+        window.applyCloudState(snap.data().state);
+      }
+    } catch (err) {
+      console.error("Firestore Load Error:", err);
+    }
+  }
+
+  window.saveStateToFirestore = async function (stateObj) {
+    if (!activeUid) return;
+    try {
+      await setDoc(
+        doc(db, "users", activeUid, "appData", "giyan_digital_book"),
+        { state: stateObj, updatedAt: new Date().toISOString() },
+        { merge: true }
+      );
+    } catch (err) {
+      console.error("Firestore Save Error:", err);
+    }
+  };
+
+  function applyGoogleUser(user) {
+    if (!user) return;
+    activeUid = user.uid;
+    const userData = {
+      name: user.displayName || (user.email ? user.email.split("@")[0] : "Google User"),
+      contact: user.email || user.uid,
+      photo: user.photoURL || "",
+      blocked: false
+    };
+    if (typeof window.setLoggedInUser === "function") {
+      window.setLoggedInUser(userData);
+    } else {
+      window.currentUser = userData;
+      localStorage.setItem("gdb_user", JSON.stringify(userData));
+      if (typeof window.renderAll === "function") window.renderAll();
+    }
+    loadCloudState(user.uid);
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      applyGoogleUser(user);
+    } else {
+      activeUid = null;
+    }
+  });
+
+  getRedirectResult(auth)
+    .then((res) => {
+      if (res && res.user) applyGoogleUser(res.user);
+    })
+    .catch((err) => {
+      if (err && err.code) {
+        alert("Google Redirect Error (" + err.code + "): " + (err.message || ""));
+      }
+    });
 
   window.loginGoogle = async function () {
-    try {
-      const res = await signInWithPopup(auth, googleProvider);
-      const u = res.user;
-      window.setLoggedInUser({
-        name: u.displayName || "Google User",
-        contact: u.email || u.uid,
-        photo: u.photoURL || ""
-      });
-    } catch (err) {
-      alert("Google Sign-In error: " + (err.message || err.code));
+    if (window.location.protocol === "file:") {
+      alert("Google Login ke liye file:// ke bajay website/hosting link (https://...) se app kholein.");
+      return;
     }
+    try {
+      const res = await signInWithPopup(auth, provider);
+      if (res && res.user) {
+        applyGoogleUser(res.user);
+        alert("Google Login safal: " + (res.user.displayName || res.user.email));
+      }
+    } catch (err) {
+      const code = err.code || "";
+      if (
+        code === "auth/popup-blocked" ||
+        code === "auth/popup-closed-by-user" ||
+        code === "auth/operation-not-supported-in-this-environment"
+      ) {
+        await signInWithRedirect(auth, provider);
+      } else {
+        alert("Google Login Error (" + code + "): " + (err.message || "Koshish fail hui"));
+      }
+    }
+  };
+
+  window.firebaseSignOut = async function () {
+    activeUid = null;
+    try {
+      await signOut(auth);
+    } catch (_) {}
   };
 </script>
 
@@ -506,17 +651,39 @@
   let generatedOtp = "";
   window.currentUser = JSON.parse(localStorage.getItem("gdb_user") || "null");
 
+  function makeSvgPhoto(label, bg1, bg2, accent) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+      <rect width="320" height="220" rx="16" fill="url(#g)"/>
+      <circle cx="160" cy="84" r="44" fill="${accent}" opacity="0.92"/>
+      <rect x="64" y="142" width="192" height="44" rx="10" fill="#ffffff" opacity="0.95"/>
+      <text x="160" y="170" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#111827">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  const DEFAULT_ITEMS = [
+    { id: 101, name: "Chawal Basmati", cat: "ration", rate: 62, mrp: 75, unit: "weight", photo: makeSvgPhoto("Chawal", "#fef3c7", "#fde68a", "#d97706") },
+    { id: 102, name: "Aata Chakki", cat: "ration", rate: 38, mrp: 45, unit: "weight", photo: makeSvgPhoto("Aata", "#ffedd5", "#fed7aa", "#ea580c") },
+    { id: 103, name: "Dal Arhar", cat: "ration", rate: 125, mrp: 145, unit: "weight", photo: makeSvgPhoto("Dal Arhar", "#fef9c3", "#fef08a", "#ca8a04") },
+    { id: 104, name: "Dal Moong", cat: "ration", rate: 112, mrp: 130, unit: "weight", photo: makeSvgPhoto("Dal Moong", "#dcfce7", "#bbf7d0", "#16a34a") },
+    { id: 105, name: "Tel Mustard", cat: "ration", rate: 148, mrp: 170, unit: "weight", photo: makeSvgPhoto("Mustard Oil", "#fef08a", "#facc15", "#eab308") },
+    { id: 106, name: "Chini (Sugar)", cat: "ration", rate: 44, mrp: 50, unit: "weight", photo: makeSvgPhoto("Chini", "#e0f2fe", "#bae6fd", "#0284c7") },
+    { id: 107, name: "Namak Tata", cat: "ration", rate: 24, mrp: 28, unit: "qty", photo: makeSvgPhoto("Namak", "#f1f5f9", "#e2e8f0", "#475569") },
+    { id: 108, name: "Chai Patti", cat: "ration", rate: 210, mrp: 245, unit: "qty", photo: makeSvgPhoto("Chai Patti", "#fce7f3", "#fbcfe8", "#db2777") },
+
+    { id: 201, name: "Cotton Shirt", cat: "fashion", rate: 499, mrp: 899, unit: "qty", photo: makeSvgPhoto("Cotton Shirt", "#dbeafe", "#bfdbfe", "#2563eb") },
+    { id: 202, name: "Kurta Pajama", cat: "fashion", rate: 749, mrp: 1199, unit: "qty", photo: makeSvgPhoto("Kurta Set", "#ede9fe", "#ddd6fe", "#7c3aed") },
+    { id: 203, name: "Saree Silk Blend", cat: "fashion", rate: 899, mrp: 1499, unit: "qty", photo: makeSvgPhoto("Saree", "#ffe4e6", "#fecdd3", "#e11d48") },
+    { id: 204, name: "Denim Jeans", cat: "fashion", rate: 699, mrp: 1299, unit: "qty", photo: makeSvgPhoto("Jeans", "#e0e7ff", "#c7d2fe", "#4338ca") },
+    { id: 205, name: "Winter Jacket", cat: "fashion", rate: 999, mrp: 1799, unit: "qty", photo: makeSvgPhoto("Jacket", "#f3e8ff", "#e9d5ff", "#9333ea") },
+    { id: 206, name: "Kids T-Shirt", cat: "fashion", rate: 299, mrp: 499, unit: "qty", photo: makeSvgPhoto("Kids Wear", "#ccfbf1", "#99f6e4", "#0d9488") }
+  ];
+
   let state = JSON.parse(localStorage.getItem("gdb_state") || "null") || {
     location: "",
     bankQrPhoto: "",
-    items: [
-      { id: 1, name: "Chawal", cat: "ration", rate: 45, mrp: 52, unit: "weight", photo: "" },
-      { id: 2, name: "Aata", cat: "ration", rate: 36, mrp: 42, unit: "weight", photo: "" },
-      { id: 3, name: "Dal Arhar", cat: "ration", rate: 120, mrp: 140, unit: "weight", photo: "" },
-      { id: 4, name: "Tel Mustard", cat: "ration", rate: 145, mrp: 165, unit: "weight", photo: "" },
-      { id: 5, name: "Shirt Cotton", cat: "fashion", rate: 499, mrp: 799, unit: "qty", photo: "" },
-      { id: 6, name: "Kurta Set", cat: "fashion", rate: 699, mrp: 999, unit: "qty", photo: "" }
-    ],
+    items: DEFAULT_ITEMS,
     cart: [],
     loans: [],
     income: [],
@@ -528,12 +695,50 @@
     users: [{ name: "Demo User", contact: "demo@gmail.com", photo: "", blocked: false }]
   };
 
+  function normalizeState(raw) {
+    const base = {
+      location: "",
+      bankQrPhoto: "",
+      items: DEFAULT_ITEMS,
+      cart: [],
+      loans: [],
+      income: [],
+      kharch: [],
+      lic: [],
+      bank: [],
+      complaints: [],
+      groups: [],
+      users: [{ name: "Demo User", contact: "demo@gmail.com", photo: "", blocked: false }]
+    };
+    const merged = Object.assign({}, base, raw || {});
+    if (!Array.isArray(merged.items) || merged.items.length === 0) {
+      merged.items = DEFAULT_ITEMS;
+    } else {
+      merged.items = merged.items.map((it) => ({
+        ...it,
+        photo: it.photo || makeSvgPhoto(it.name || "Item", "#eff6ff", "#dbeafe", "#2874f0")
+      }));
+    }
+    return merged;
+  }
+
+  state = normalizeState(state);
+
   function persist() {
     localStorage.setItem("gdb_state", JSON.stringify(state));
     if (window.currentUser) localStorage.setItem("gdb_user", JSON.stringify(window.currentUser));
     else localStorage.removeItem("gdb_user");
+    if (typeof window.saveStateToFirestore === "function") {
+      window.saveStateToFirestore(state);
+    }
     renderAll();
   }
+
+  window.applyCloudState = function(cloudState) {
+    state = normalizeState(cloudState);
+    localStorage.setItem("gdb_state", JSON.stringify(state));
+    renderAll();
+  };
 
   function toggleMenu() { document.getElementById("menuDrawer").classList.toggle("open"); }
   function toggleLang() {
@@ -579,7 +784,10 @@
     closeModal("authModal");
   };
 
-  function logoutUser() {
+  async function logoutUser() {
+    if (typeof window.firebaseSignOut === "function") {
+      await window.firebaseSignOut();
+    }
     window.currentUser = null;
     persist();
     closeModal("authModal");
@@ -677,8 +885,9 @@
     const file = document.getElementById("newItemPhoto").files[0];
     if (!name) return alert("Item name daalein");
 
+    const fallbackPhoto = makeSvgPhoto(name, "#fef3c7", "#fde68a", "#2874f0");
     const finish = (photoData) => {
-      state.items.push({ id: Date.now(), name, cat: currentSubCat, rate, mrp, unit, photo: photoData || "" });
+      state.items.push({ id: Date.now(), name, cat: currentSubCat, rate, mrp, unit, photo: photoData || fallbackPhoto });
       document.getElementById("newItemName").value = "";
       document.getElementById("newItemRate").value = "";
       document.getElementById("newItemMrp").value = "";
@@ -690,7 +899,7 @@
       const reader = new FileReader();
       reader.onload = () => finish(reader.result);
       reader.readAsDataURL(file);
-    } else finish("");
+    } else finish(fallbackPhoto);
   }
 
   function editCatalogItem(id) {
@@ -699,7 +908,12 @@
     const n = prompt("New Name:", item.name);
     const r = prompt("New Rate:", item.rate);
     const m = prompt("New MRP:", item.mrp);
-    if (n) item.name = n;
+    if (n) {
+      item.name = n;
+      if (item.photo && item.photo.startsWith("data:image/svg+xml")) {
+        item.photo = makeSvgPhoto(n, "#fef3c7", "#fde68a", "#2874f0");
+      }
+    }
     if (r !== null) item.rate = parseFloat(r) || item.rate;
     if (m !== null) item.mrp = parseFloat(m) || item.mrp;
     persist();
@@ -828,6 +1042,28 @@
     persist();
   }
 
+  function editSimpleEntry(type, id) {
+    const item = state[type].find(x => x.id === id);
+    if (!item) return;
+    if (type === "income") {
+      const p = prompt("Person Name:", item.person);
+      const e = prompt("Earned Amount:", item.earned);
+      if (p !== null) item.person = p;
+      if (e !== null) item.earned = parseFloat(e) || item.earned;
+    } else if (type === "kharch") {
+      const it = prompt("Saman Name:", item.item);
+      const a = prompt("Amount:", item.amount);
+      if (it !== null) item.item = it;
+      if (a !== null) item.amount = parseFloat(a) || item.amount;
+    } else if (type === "lic") {
+      const p = prompt("Member Name:", item.person);
+      const a = prompt("Bima Amount:", item.amount);
+      if (p !== null) item.person = p;
+      if (a !== null) item.amount = parseFloat(a) || item.amount;
+    }
+    persist();
+  }
+
   function deleteSimpleEntry(type, id) { state[type] = state[type].filter(x => x.id !== id); persist(); }
   function getSectionText(type) { return JSON.stringify(state[type], null, 2); }
 
@@ -852,7 +1088,7 @@
       qrImg.style.display = "none";
     }
     if (m === "Credit Card") {
-      alert("Credit Card mode active");
+      document.getElementById("bankQrBox").querySelector("small").textContent = "Credit Card mode active — amount bhar kar history mein save karein.";
     }
   }
 
@@ -1021,20 +1257,28 @@
   function renderCatalogue(filterText = "") {
     const grid = document.getElementById("catalogueGrid");
     const list = state.items.filter(i => i.cat === currentSubCat && (!filterText || i.name.toLowerCase().includes(filterText)));
-    grid.innerHTML = list.map(i => `
-      <div class="mini-card">
-        <div>
-          ${i.photo ? `<img src="${i.photo}" alt="${i.name}" />` : `<div style="height:84px; background:#eef2ff; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px;">${i.cat.toUpperCase()}</div>`}
-          <p class="mini-title">${i.name}</p>
-          <span class="mini-price">₹${i.rate}</span> <span class="mini-mrp">₹${i.mrp}</span>
+    grid.innerHTML = list.map(i => {
+      const imgSrc = i.photo || makeSvgPhoto(i.name, "#eff6ff", "#dbeafe", "#2874f0");
+      const offPct = i.mrp > i.rate && i.mrp > 0 ? Math.round(((i.mrp - i.rate) / i.mrp) * 100) : 0;
+      return `
+        <div class="mini-card">
+          <div>
+            <img src="${imgSrc}" alt="${i.name}" />
+            <p class="mini-title">${i.name}</p>
+            <div class="price-line">
+              <span class="mini-price">₹${i.rate}</span>
+              <span class="mini-mrp">₹${i.mrp}</span>
+              ${offPct > 0 ? `<span class="off-badge">${offPct}% off</span>` : ""}
+            </div>
+          </div>
+          <div class="row no-print" style="margin-top:4px;">
+            <button class="btn" style="flex:1" onclick="addToCart(${i.id})">Add</button>
+            <button class="btn btn-light" onclick="editCatalogItem(${i.id})">Edit</button>
+            <button class="btn btn-red" onclick="removeCatalogItem(${i.id})">×</button>
+          </div>
         </div>
-        <div class="row no-print" style="margin-top:4px;">
-          <button class="btn" style="flex:1" onclick="addToCart(${i.id})">Add</button>
-          <button class="btn btn-light" onclick="editCatalogItem(${i.id})">Edit</button>
-          <button class="btn btn-red" onclick="removeCatalogItem(${i.id})">×</button>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   function renderCart() {
@@ -1094,19 +1338,46 @@
 
   function renderSimpleLists() {
     document.getElementById("incomeList").innerHTML = "<h4>Income Records</h4>" + (state.income.map(x =>
-      `<div style="padding:6px 0; border-bottom:1px solid #eee;">${x.person} | ${x.company} | Earned: ₹${x.earned} | PF: ₹${x.pf} | Govt: ₹${x.govt} <button class="btn btn-red no-print" onclick="deleteSimpleEntry('income',${x.id})">×</button></div>`
+      `<div class="entry-row">
+        <span>${x.person || "-"} (${x.personAddr || "-"}) | Company: ${x.company || "-"} (${x.compAddr || "-"}) | ID: ${x.idCard || "-"} | Earned: ₹${x.earned} | PF: ₹${x.pf} | Govt: ₹${x.govt}</span>
+        <span class="row no-print">
+          <button class="btn btn-light" onclick="editSimpleEntry('income',${x.id})">Edit</button>
+          <button class="btn btn-light" onclick="shareText(JSON.stringify(x))">Share</button>
+          <button class="btn btn-red" onclick="deleteSimpleEntry('income',${x.id})">×</button>
+        </span>
+      </div>`
     ).join("") || "No entries");
 
     document.getElementById("kharchList").innerHTML = "<h4>Kharch Records</h4>" + (state.kharch.map(x =>
-      `<div style="padding:6px 0; border-bottom:1px solid #eee;">${x.item || "-"} | Rate: ₹${x.rate} | Amount: ₹${x.amount} | By: ${x.person || "-"} (${x.mobile || "-"}) | To: ${x.to || "-"} | Place: ${x.place || "-"} <button class="btn btn-red no-print" onclick="deleteSimpleEntry('kharch',${x.id})">×</button></div>`
+      `<div class="entry-row">
+        <span>Item: ${x.item || "-"} | Rate: ₹${x.rate} | Amount: ₹${x.amount} | By: ${x.person || "-"} (${x.mobile || "-"}) | To: ${x.to || "-"} | Place: ${x.place || "-"}</span>
+        <span class="row no-print">
+          <button class="btn btn-light" onclick="editSimpleEntry('kharch',${x.id})">Edit</button>
+          <button class="btn btn-light" onclick="shareText(JSON.stringify(x))">Share</button>
+          <button class="btn btn-red" onclick="deleteSimpleEntry('kharch',${x.id})">×</button>
+        </span>
+      </div>`
     ).join("") || "No entries");
 
     document.getElementById("licList").innerHTML = "<h4>LIC Policies</h4>" + (state.lic.map(x =>
-      `<div style="padding:6px 0; border-bottom:1px solid #eee;">${x.person} | ${x.rule} | Bima: ₹${x.amount} <button class="btn btn-red no-print" onclick="deleteSimpleEntry('lic',${x.id})">×</button></div>`
+      `<div class="entry-row">
+        <span>${x.person || "-"} | Rule: ${x.rule || "-"} | Bima: ₹${x.amount}</span>
+        <span class="row no-print">
+          <button class="btn btn-light" onclick="editSimpleEntry('lic',${x.id})">Edit</button>
+          <button class="btn btn-light" onclick="shareText(JSON.stringify(x))">Share</button>
+          <button class="btn btn-red" onclick="deleteSimpleEntry('lic',${x.id})">×</button>
+        </span>
+      </div>`
     ).join("") || "No entries");
 
     document.getElementById("bankList").innerHTML = "<h4>Bank History</h4>" + (state.bank.map(x =>
-      `<div style="padding:6px 0; border-bottom:1px solid #eee;">${x.method} | ${x.upi} | ₹${x.amount} | ${x.time} <button class="btn btn-red no-print" onclick="deleteSimpleEntry('bank',${x.id})">×</button></div>`
+      `<div class="entry-row">
+        <span>${x.method} | ${x.upi} | ₹${x.amount} | ${x.time}</span>
+        <span class="row no-print">
+          <button class="btn btn-light" onclick="shareText(JSON.stringify(x))">Share</button>
+          <button class="btn btn-red" onclick="deleteSimpleEntry('bank',${x.id})">×</button>
+        </span>
+      </div>`
     ).join("") || "No entries");
 
     document.getElementById("groupsListView").innerHTML = state.groups.map(g =>
@@ -1135,46 +1406,14 @@
     switchTab, switchSubCat, toggleAddItemBox, addCatalogItem, editCatalogItem,
     removeCatalogItem, addToCart, updateCartItem, removeCartItem, clearCart,
     getCartSummaryText, addLoanEntry, adjustLoan, reduceEmi, editLoan, removeLoan,
-    getLoansText, addSimpleEntry, deleteSimpleEntry, getSectionText, setBankQrImage,
-    updateBankView, openUpiPayment, recordBankHistory, handleGlobalSearch,
-    startVoiceSearch, handleCameraScan, submitComplaint, addGroup, askAi,
-    startAiVoice, openOwnerPinModal, shareText, copyText, saveCurrentData
+    getLoansText, addSimpleEntry, editSimpleEntry, deleteSimpleEntry, getSectionText,
+    setBankQrImage, updateBankView, openUpiPayment, recordBankHistory,
+    handleGlobalSearch, startVoiceSearch, handleCameraScan, submitComplaint,
+    addGroup, askAi, startAiVoice, openOwnerPinModal, shareText, copyText,
+    saveCurrentData
   });
 
   renderAll();
-</script> import { initializeApp } from "firebase/app";
-import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-
-// 1. Firebase Configuration (Apne Firebase console se copy karein)
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "giyan-digital-book.firebaseapp.com",
-  projectId: "giyan-digital-book",
-  // baki config details...
-};
-
-// Firebase initialize karein
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-
-// 2. HTML Login Button ko select karein
-const loginButton = document.getElementById("my-login-button");
-
-// 3. Button Click Event par Sign-In trigger karein
-loginButton.addEventListener("click", () => {
-  signInWithPopup(auth, provider)
-    .then((result) => {
-      // Safal login hone par user ki details yahan milengi
-      const user = result.user;
-      console.log("Login Successful!", user.displayName);
-      alert(`Welcome, ${user.displayName}!`);
-    })
-    .catch((error) => {
-      // Agar koi error aata hai to handle karein
-      console.error("Login failed:", error.message);
-    });
-});
-
+</script>
 </body>
 </html>

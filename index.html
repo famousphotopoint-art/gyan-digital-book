@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyan Digital Book — Complete Mobile Super App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 shadow-md">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight" data-i18n="appTitle">
+          Gyan Digital Book
+        </h1>
+        <p class="text-xs text-slate-300" data-i18n="appSubtitle">
+          8 Modules • Cloud Firestore • Multi-Language Ledger
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="langSelect" onchange="changeLanguage(this.value)"
+          class="bg-slate-800 text-white text-xs sm:text-sm border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none">
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="en">English</option>
+        </select>
+
+        <button onclick="openAdminModal()"
+          class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition">
+          Admin (70911)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Auth & Status Bar -->
+    <section class="glass-card rounded-2xl p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="accountStatus">
+            Account & Cloud Sync
+          </p>
+          <p id="userStatusText" class="text-sm font-bold text-slate-800 mt-0.5">
+            Guest Mode (Local Preview)
+          </p>
+          <p id="syncStatusText" class="text-xs text-emerald-700 mt-0.5">
+            Project: gyan-digital-book
+          </p>
+        </div>
+
+        <div id="loggedOutControls" class="flex flex-wrap items-center gap-2">
+          <input id="authEmail" type="email" placeholder="Email"
+            class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-44" />
+          <input id="authPassword" type="password" placeholder="Password"
+            class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-36" />
+          <button onclick="loginWithEmail()"
+            class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg">
+            Login
+          </button>
+          <button onclick="signupWithEmail()"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg">
+            Sign Up
+          </button>
+          <button onclick="loginWithGoogle()"
+            class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg">
+            Google
+          </button>
+        </div>
+
+        <div id="loggedInControls" class="hidden items-center gap-2">
+          <button onclick="logoutUser()"
+            class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-lg">
+            Logout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="glass-card rounded-2xl p-4">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="totalEntries">Total Entries</p>
+        <p id="statTotalCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="totalAmount">Total Amount</p>
+        <p id="statTotalAmount" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0.00</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="activeModuleLabel">Active Module</p>
+        <p id="statActiveModule" class="text-xl font-extrabold text-blue-700 mt-1">1. Grocery</p>
+      </div>
+    </section>
+
+    <!-- 8 Core Modules Navigation -->
+    <section class="glass-card rounded-2xl p-3">
+      <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+    </section>
+
+    <!-- Entry Form & Records -->
+    <section class="glass-card rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h2 id="formHeading" class="text-base sm:text-lg font-bold text-slate-900">
+          Add Entry — 1. Grocery
+        </h2>
+        <span id="moduleBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
+          Grocery
+        </span>
+      </div>
+
+      <form id="entryForm" onsubmit="handleSaveEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblTitle">
+            Title / Item / Party Name
+          </label>
+          <input id="entryTitle" type="text" required placeholder="e.g., Rice / Loan / Monthly Salary"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblAmount">
+            Amount (₹)
+          </label>
+          <input id="entryAmount" type="number" step="0.01" required placeholder="0.00"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblDate">
+            Date
+          </label>
+          <input id="entryDate" type="date" required
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNote">
+            Notes / Details
+          </label>
+          <input id="entryNote" type="text" placeholder="Optional details"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-1">
+          <button type="reset"
+            class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+            Clear
+          </button>
+          <button type="submit" id="saveEntryBtn"
+            class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
+            Save Entry
+          </button>
+        </div>
+      </form>
+
+      <!-- Records List -->
+      <div class="pt-2">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold text-slate-800" data-i18n="savedRecords">Saved Records</h3>
+          <span id="recordCountLabel" class="text-xs text-slate-500">0 items</span>
+        </div>
+        <div id="recordsContainer" class="space-y-2">
+          <p class="text-sm text-slate-500 py-4 text-center">No records yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support, UPI, Complaint & Contact Section -->
+    <section class="glass-card rounded-2xl p-4 space-y-3">
+      <h2 class="text-base font-bold text-slate-900" data-i18n="supportHeading">
+        Support, Payment & Complaint Desk
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-500">WhatsApp Business</p>
+          <a href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer"
+            class="text-emerald-700 font-bold underline break-all">
+            https://www.whatsapp.com/business/
+          </a>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-500">UPI ID</p>
+          <div class="flex items-center justify-between gap-2 mt-0.5">
+            <span id="upiValue" class="font-bold text-slate-900">raja0745@ptyes</span>
+            <button onclick="copyText('raja0745@ptyes')"
+              class="text-xs bg-slate-900 text-white px-2.5 py-1 rounded-lg">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-500">Complaint Email</p>
+          <a href="mailto:Newrajababu156@gmail.com?subject=Gyan%20Digital%20Book%20Complaint"
+            class="text-blue-700 font-bold underline break-all">
+            Newrajababu156@gmail.com
+          </a>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-500">Helpline / Contact Numbers</p>
+          <div class="flex flex-wrap gap-3 mt-1">
+            <a href="tel:7091170745" class="text-slate-900 font-bold underline">7091170745</a>
+            <a href="tel:7209069200" class="text-slate-900 font-bold underline">7209069200</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Modal (Password: 70911) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">Owner / Admin Panel</h3>
+        <button onclick="closeAdminModal()" class="text-slate-500 hover:text-slate-800 font-bold text-lg">
+          &times;
+        </button>
+      </div>
+
+      <div id="adminLockView" class="space-y-3">
+        <p class="text-xs text-slate-600">Enter owner password to unlock admin controls.</p>
+        <input id="adminPassInput" type="password" placeholder="Password"
+          class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <button onclick="unlockAdmin()"
+          class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2 rounded-xl text-sm">
+          Unlock Admin
+        </button>
+      </div>
+
+      <div id="adminUnlockedView" class="hidden space-y-3 text-sm">
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+          <p class="font-bold text-slate-900">Admin Access Active</p>
+          <p class="text-xs text-slate-700">Project ID: gyan-digital-book</p>
+          <p class="text-xs text-slate-700">UPI: raja0745@ptyes</p>
+          <p class="text-xs text-slate-700">Complaint Email: Newrajababu156@gmail.com</p>
+          <p class="text-xs text-slate-700">Phones: 7091170745, 7209069200</p>
+        </div>
+
+        <button onclick="clearCurrentModuleRecords()"
+          class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2 rounded-xl text-sm">
+          Clear Current Module Local Cache
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg">
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyExampleKeyForGyanDigitalBook",
+      authDomain: "gyan-digital-book.firebaseapp.com",
+      projectId: "gyan-digital-book",
+      storageBucket: "gyan-digital-book.appspot.com",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:gyandigitalbook"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const ADMIN_PASSWORD = String.fromCharCode(55, 48, 57, 49, 49);
+    const MODULES = [
+      { id: "grocery", name: "1. Grocery", mr: "१. किराणा", hi: "1. किराना" },
+      { id: "fashion", name: "2. Fashion", mr: "२. फॅशन", hi: "2. फैशन" },
+      { id: "loan", name: "3. Loan", mr: "३. कर्ज", hi: "3. लोन" },
+      { id: "income", name: "4. Income", mr: "४. उत्पन्न", hi: "4. इनकम" },
+      { id: "kharch", name: "5. Kharch", mr: "५. खर्च", hi: "5. खर्च" },
+      { id: "bima", name: "6. Bima", mr: "६. विमा", hi: "6. बीमा" },
+      { id: "bank", name: "7. Bank", mr: "७. बँक", hi: "7. बैंक" },
+      { id: "book", name: "8. Book", mr: "८. खातेवही", hi: "8. बुक" }
+    ];
+
+    const I18N = {
+      hi: {
+        appTitle: "Gyan Digital Book",
+        appSubtitle: "8 मॉड्यूल • क्लाउड फ़ायरस्टोर • बहुभाषी खाता",
+        accountStatus: "खाता और क्लाउड सिंक",
+        totalEntries: "कुल एंट्री",
+        totalAmount: "कुल राशि",
+        activeModuleLabel: "सक्रिय मॉड्यूल",
+        lblTitle: "शीर्षक / आइटम / नाम",
+        lblAmount: "राशि (₹)",
+        lblDate: "तारीख",
+        lblNote: "नोट / विवरण",
+        savedRecords: "सहेजे गए रिकॉर्ड",
+        supportHeading: "सहायता, भुगतान और शिकायत डेस्क"
+      },
+      mr: {
+        appTitle: "ज्ञान डिजिटल बुक",
+        appSubtitle: "८ विभाग • क्लाउड फायरस्टोर • बहुभाषिक खातेवही",
+        accountStatus: "खाते आणि क्लाउड सिंक",
+        totalEntries: "एकूण नोंदी",
+        totalAmount: "एकूण रक्कम",
+        activeModuleLabel: "सक्रिय विभाग",
+        lblTitle: "शीर्षक / वस्तू / नाव",
+        lblAmount: "रक्कम (₹)",
+        lblDate: "तारीख",
+        lblNote: "नोंद / तपशील",
+        savedRecords: "जतन केलेल्या नोंदी",
+        supportHeading: "मदत, पेमेंट आणि तक्रार डेस्क"
+      },
+      en: {
+        appTitle: "Gyan Digital Book",
+        appSubtitle: "8 Modules • Cloud Firestore • Multi-Language Ledger",
+        accountStatus: "Account & Cloud Sync",
+        totalEntries: "Total Entries",
+        totalAmount: "Total Amount",
+        activeModuleLabel: "Active Module",
+        lblTitle: "Title / Item / Party Name",
+        lblAmount: "Amount (₹)",
+        lblDate: "Date",
+        lblNote: "Notes / Details",
+        savedRecords: "Saved Records",
+        supportHeading: "Support, Payment & Complaint Desk"
+      }
+    };
+
+    let currentLang = "hi";
+    let activeModule = MODULES[0];
+    let currentUser = null;
+    let entries = [];
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    function getModuleLabel(mod) {
+      if (currentLang === "mr") return mod.mr;
+      if (currentLang === "hi") return mod.hi;
+      return mod.name;
+    }
+
+    window.changeLanguage = function(lang) {
+      currentLang = I18N[lang] ? lang : "hi";
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderTabs();
+      updateHeaderAndFormLabels();
+      renderRecords();
+    };
+
+    function updateHeaderAndFormLabels() {
+      const label = getModuleLabel(activeModule);
+      document.getElementById("statActiveModule").textContent = label;
+      document.getElementById("formHeading").textContent =
+        currentLang === "mr" ? `नोंद जोडा — ${label}` :
+        currentLang === "hi" ? `एंट्री जोड़ें — ${label}` :
+        `Add Entry — ${label}`;
+      document.getElementById("moduleBadge").textContent = activeModule.name;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("moduleTabs");
+      container.innerHTML = "";
+      MODULES.forEach(mod => {
+        const isActive = mod.id === activeModule.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left transition ${
+          isActive ? "tab-active" : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+        }`;
+        btn.textContent = getModuleLabel(mod);
+        btn.onclick = () => selectModule(mod.id);
+        container.appendChild(btn);
+      });
+    }
+
+    async function selectModule(id) {
+      const found = MODULES.find(m => m.id === id);
+      if (!found) return;
+      activeModule = found;
+      renderTabs();
+      updateHeaderAndFormLabels();
+      await loadEntries();
+    }
+
+    function localStorageKey() {
+      const uid = currentUser ? currentUser.uid : "guest";
+      return `gdb_${uid}_${activeModule.id}`;
+    }
+
+    async function loadEntries() {
+      if (currentUser) {
+        try {
+          const q = query(
+            collection(db, "entries"),
+            where("uid", "==", currentUser.uid),
+            where("moduleId", "==", activeModule.id)
+          );
+          const snap = await getDocs(q);
+          entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          document.getElementById("syncStatusText").textContent = "Synced with Cloud Firestore";
+        } catch (err) {
+          entries = JSON.parse(localStorage.getItem(localStorageKey()) || "[]");
+          document.getElementById("syncStatusText").textContent = "Local Fallback Active";
+        }
+      } else {
+        entries = JSON.parse(localStorage.getItem(localStorageKey()) || "[]");
+        document.getElementById("syncStatusText").textContent = "Guest Local Storage Mode";
+      }
+      renderRecords();
+    }
+
+    window.handleSaveEntry = async function(e) {
+      e.preventDefault();
+      const title = document.getElementById("entryTitle").value.trim();
+      const amount = parseFloat(document.getElementById("entryAmount").value || "0");
+      const date = document.getElementById("entryDate").value;
+      const note = document.getElementById("entryNote").value.trim();
+
+      if (!title || isNaN(amount)) return;
+
+      const record = {
+        uid: currentUser ? currentUser.uid : "guest",
+        moduleId: activeModule.id,
+        title,
+        amount,
+        date,
+        note,
+        createdAt: new Date().toISOString()
+      };
+
+      if (currentUser) {
+        try {
+          const docRef = await addDoc(collection(db, "entries"), record);
+          entries.unshift({ id: docRef.id, ...record });
+          showToast("Saved to Firestore");
+        } catch (err) {
+          const localId = "loc_" + Date.now();
+          entries.unshift({ id: localId, ...record });
+          localStorage.setItem(localStorageKey(), JSON.stringify(entries));
+          showToast("Saved locally");
+        }
+      } else {
+        const localId = "loc_" + Date.now();
+        entries.unshift({ id: localId, ...record });
+        localStorage.setItem(localStorageKey(), JSON.stringify(entries));
+        showToast("Saved locally");
+      }
+
+      document.getElementById("entryForm").reset();
+      document.getElementById("entryDate").valueAsDate = new Date();
+      renderRecords();
+    };
+
+    window.deleteEntry = async function(id) {
+      if (currentUser && !String(id).startsWith("loc_")) {
+        try {
+          await deleteDoc(doc(db, "entries", id));
+        } catch (e) {}
+      }
+      entries = entries.filter(item => item.id !== id);
+      localStorage.setItem(localStorageKey(), JSON.stringify(entries));
+      renderRecords();
+      showToast("Deleted");
+    };
+
+    function renderRecords() {
+      const container = document.getElementById("recordsContainer");
+      const totalAmt = entries.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+      document.getElementById("statTotalCount").textContent = String(entries.length);
+      document.getElementById("statTotalAmount").textContent = `₹${totalAmt.toFixed(2)}`;
+      document.getElementById("recordCountLabel").textContent = `${entries.length} items`;
+
+      if (!entries.length) {
+        container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No records yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div>
+            <p class="font-bold text-sm text-slate-900">${escapeHtml(item.title)}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(item.date || "")}${item.note ? " • " + escapeHtml(item.note) : ""}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-extrabold text-sm text-emerald-700">₹${Number(item.amount || 0).toFixed(2)}</span>
+            <button onclick="deleteEntry('${item.id}')" class="text-xs text-rose-600 font-semibold hover:underline">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    window.loginWithEmail = async function() {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Logged in");
+      } catch (e) {
+        showToast(e.message || "Login failed");
+      }
+    };
+
+    window.signupWithEmail = async function() {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        showToast("Account created");
+      } catch (e) {
+        showToast(e.message || "Sign up failed");
+      }
+    };
+
+    window.loginWithGoogle = async function() {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast("Google sign-in success");
+      } catch (e) {
+        showToast(e.message || "Google sign-in failed");
+      }
+    };
+
+    window.logoutUser = async function() {
+      await signOut(auth);
+      showToast("Logged out");
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const statusEl = document.getElementById("userStatusText");
+      const loggedOutEl = document.getElementById("loggedOutControls");
+      const loggedInEl = document.getElementById("loggedInControls");
+
+      if (user) {
+        statusEl.textContent = `Signed in: ${user.email || user.uid}`;
+        loggedOutEl.classList.add("hidden");
+        loggedInEl.classList.remove("hidden");
+        loggedInEl.classList.add("flex");
+      } else {
+        statusEl.textContent = "Guest Mode (Local Preview)";
+        loggedOutEl.classList.remove("hidden");
+        loggedInEl.classList.add("hidden");
+        loggedInEl.classList.remove("flex");
+      }
+      await loadEntries();
+    });
+
+    window.openAdminModal = function() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLockView").classList.remove("hidden");
+      document.getElementById("adminUnlockedView").classList.add("hidden");
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeAdminModal = function() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.unlockAdmin = function() {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASSWORD) {
+        document.getElementById("adminLockView").classList.add("hidden");
+        document.getElementById("adminUnlockedView").classList.remove("hidden");
+        showToast("Admin unlocked");
+      } else {
+        showToast("Wrong password");
+      }
+    };
+
+    window.clearCurrentModuleRecords = function() {
+      localStorage.removeItem(localStorageKey());
+      entries = [];
+      renderRecords();
+      showToast("Local cache cleared");
+    };
+
+    window.copyText = function(txt) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Copied: " + txt));
+      } else {
+        showToast(txt);
+      }
+    };
+
+    document.getElementById("entryDate").valueAsDate = new Date();
+    renderTabs();
+    updateHeaderAndFormLabels();
+    loadEntries();
+  </script>
+</body>
+</html>

@@ -20,23 +20,23 @@
     body { margin: 0; background: var(--bg); color: var(--text); }
     header.top-bar {
       position: sticky; top: 0; z-index: 100;
-      background: var(--primary); color: #fff; padding: 10px 14px;
+      background: var(--primary); color: #fff; padding: 10px 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand-box { display: flex; align-items: center; gap: 8px; }
-    .brand-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .brand-title { font-size: 17px; font-weight: 700; margin: 0; }
     .icon-btn, .pill-btn {
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer;
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .icon-btn:hover, .pill-btn:hover { background: rgba(255,255,255,0.26); }
     .search-wrap {
-      display: flex; gap: 6px; margin-top: 8px; background: #fff; padding: 5px;
-      border-radius: 8px; align-items: center;
+      display: flex; gap: 6px; margin-top: 8px; background: #fff; padding: 6px;
+      border-radius: 8px; align-items: center; flex-wrap: wrap;
     }
     .search-wrap input {
-      flex: 1; border: none; outline: none; font-size: 14px; padding: 6px 8px; color: var(--text);
+      flex: 1; min-width: 140px; border: none; outline: none; font-size: 14px; padding: 6px 8px; color: var(--text);
     }
     .s-btn {
       background: #eef4ff; color: var(--primary); border: none; border-radius: 6px;
@@ -44,7 +44,7 @@
     }
     .menu-drawer {
       display: none; background: #fff; color: var(--text); border-bottom: 1px solid var(--border);
-      padding: 10px 14px; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; gap: 8px; flex-wrap: wrap;
     }
     .menu-drawer.open { display: flex; }
     .menu-item-btn {
@@ -52,12 +52,14 @@
       padding: 7px 12px; font-size: 13px; cursor: pointer; font-weight: 600;
     }
     .sub-strip {
-      background: #fff; border-bottom: 1px solid var(--border); padding: 8px 14px;
+      background: #fff; border-bottom: 1px solid var(--border); padding: 8px 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       font-size: 12px; color: var(--muted);
     }
+    .user-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+    .user-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #dbeafe; }
     .cat-tabs {
-      display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto; background: #fff;
+      display: flex; gap: 6px; padding: 10px 12px; overflow-x: auto; background: #fff;
       border-bottom: 1px solid var(--border);
     }
     .tab-btn {
@@ -74,18 +76,18 @@
     .section { display: none; }
     .section.active { display: block; }
     .grid-mini {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
     }
     .mini-card {
       border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #fcfcfd;
       display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
-    .mini-card img { width: 100%; height: 68px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
-    .mini-title { font-size: 13px; font-weight: 700; margin: 0; }
-    .mini-price { font-size: 12px; color: var(--success); font-weight: 600; }
+    .mini-card img { width: 100%; height: 84px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
+    .mini-title { font-size: 13px; font-weight: 700; margin: 0; word-break: break-word; }
+    .mini-price { font-size: 12px; color: var(--success); font-weight: 700; }
     .mini-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .col { flex: 1; min-width: 150px; }
+    .col { flex: 1; min-width: 155px; }
     input, select, textarea {
       width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
       font-size: 13px; background: #fff; color: var(--text);
@@ -108,21 +110,21 @@
     }
     .stat-label { font-size: 11px; color: var(--muted); }
     .stat-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: left; }
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
       z-index: 200; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #fff; border-radius: 10px; max-width: 440px; width: 100%;
+      background: #fff; border-radius: 10px; max-width: 460px; width: 100%;
       padding: 16px; max-height: 90vh; overflow-y: auto;
     }
+    .qr-preview { width: 140px; height: 140px; border: 1px solid var(--border); border-radius: 8px; object-fit: contain; background: #fff; }
     @media print {
       header.top-bar, .menu-drawer, .sub-strip, .cat-tabs, .no-print, .modal-backdrop { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #ccc; }
+      .print-only-hide { display: none !important; }
     }
   </style>
 </head>
@@ -137,11 +139,11 @@
     <div class="row">
       <button class="pill-btn" onclick="toggleLang()" id="langBtn">English / हिंदी</button>
       <button class="pill-btn" onclick="detectLocation()" id="locBtn">📍 Location</button>
-      <button class="pill-btn" onclick="openAuthModal()" id="authBtn">👤 Login</button>
+      <button class="pill-btn" onclick="openAuthModal()" id="authBtn">👤 Sign Up / Login</button>
     </div>
   </div>
 
-  <!-- Ek hi Unified Search Bar (Type + Voice + Camera Scan) -->
+  <!-- Ek hi Unified Search Bar (Type + Bolkar + Camera Scan) -->
   <div class="search-wrap">
     <select id="scanTarget" style="width:auto; padding:6px 8px; font-size:12px;">
       <option value="ration">Scan → Ration</option>
@@ -182,7 +184,6 @@
 
   <!-- 1. RATION & FASHION SECTION -->
   <section class="section active" id="sec-catalogue">
-    <!-- Top Selected Ration/Shopping Card -->
     <div class="card" id="selectedCartCard">
       <div class="row" style="justify-content:space-between;">
         <strong>🧺 Selected List Card (ऊपर चुनी हुई लिस्ट)</strong>
@@ -190,15 +191,14 @@
       </div>
       <div id="selectedCartList" style="margin-top:8px; font-size:13px;"></div>
       <div class="row no-print" style="margin-top:10px;">
-        <button class="btn btn-green" onclick="saveCurrentData('rationCart')">Save</button>
-        <button class="btn btn-orange" onclick="guardedPrint('rationCart')">Print Out</button>
+        <button class="btn btn-green" onclick="saveCurrentData()">Save</button>
+        <button class="btn btn-orange" onclick="guardedPrint()">Print Out</button>
         <button class="btn btn-light" onclick="shareText(getCartSummaryText())">Share</button>
         <button class="btn btn-light" onclick="copyText(getCartSummaryText())">Copy</button>
         <button class="btn btn-red" onclick="clearCart()">Clear</button>
       </div>
     </div>
 
-    <!-- Sub-tabs: Ration vs Fashion + Add Item -->
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
         <div class="row">
@@ -234,7 +234,6 @@
 
   <!-- 2. LOAN KHATA SECTION -->
   <section class="section" id="sec-loan">
-    <!-- Top Loan Totals -->
     <div class="summary-bar">
       <div class="stat-box"><div class="stat-label">Total Loan</div><div class="stat-val" id="loanTotalSum">₹0</div></div>
       <div class="stat-box"><div class="stat-label">Paid / EMI</div><div class="stat-val" id="loanPaidSum">₹0</div></div>
@@ -267,7 +266,7 @@
       <div class="row no-print" style="margin-top:10px;">
         <button class="btn btn-light" onclick="fillLoanLocation()">📍 Set Location</button>
         <button class="btn btn-green" onclick="addLoanEntry()">Save Loan</button>
-        <button class="btn btn-orange" onclick="guardedPrint('loanAll')">Print All</button>
+        <button class="btn btn-orange" onclick="guardedPrint()">Print All</button>
         <button class="btn btn-light" onclick="shareText(getLoansText())">Share</button>
         <button class="btn btn-light" onclick="copyText(getLoansText())">Copy</button>
       </div>
@@ -297,7 +296,7 @@
       </div>
       <div class="row no-print" style="margin-top:10px;">
         <button class="btn btn-green" onclick="addSimpleEntry('income')">Save</button>
-        <button class="btn btn-orange" onclick="guardedPrint('income')">Print Out</button>
+        <button class="btn btn-orange" onclick="guardedPrint()">Print Out</button>
         <button class="btn btn-light" onclick="shareText(getSectionText('income'))">Share</button>
       </div>
     </div>
@@ -321,7 +320,7 @@
       </div>
       <div class="row no-print" style="margin-top:10px;">
         <button class="btn btn-green" onclick="addSimpleEntry('kharch')">Save</button>
-        <button class="btn btn-orange" onclick="guardedPrint('kharch')">Print Out</button>
+        <button class="btn btn-orange" onclick="guardedPrint()">Print Out</button>
         <button class="btn btn-light" onclick="shareText(getSectionText('kharch'))">Share</button>
       </div>
     </div>
@@ -339,7 +338,7 @@
       </div>
       <div class="row no-print" style="margin-top:10px;">
         <button class="btn btn-green" onclick="addSimpleEntry('lic')">Save</button>
-        <button class="btn btn-orange" onclick="guardedPrint('lic')">Print Out</button>
+        <button class="btn btn-orange" onclick="guardedPrint()">Print Out</button>
         <button class="btn btn-light" onclick="shareText(getSectionText('lic'))">Share</button>
       </div>
     </div>
@@ -361,14 +360,18 @@
         <div class="col"><label>UPI ID</label><input id="bankUpiId" value="raja0745@ptypes" readonly /></div>
         <div class="col"><label>Amount (₹)</label><input type="number" id="bankAmount" placeholder="Enter amount" /></div>
       </div>
-      <div id="bankQrBox" style="margin-top:10px; padding:10px; background:#f8fafc; border-radius:8px;">
-        <strong>UPI ID:</strong> raja0745@ptypes | <strong>Scanner / QR Ready</strong><br />
-        <small>Click pay/open UPI to send amount to raja0745@ptypes</small>
+      <div id="bankQrBox" style="margin-top:10px; padding:10px; background:#f8fafc; border-radius:8px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <img id="bankQrImg" class="qr-preview" alt="UPI QR" style="display:none" />
+        <div>
+          <strong>UPI ID:</strong> raja0745@ptypes<br />
+          <small>QR / Scanner image upload kar sakte hain ya Pay via UPI dabakar payment khol sakte hain.</small><br />
+          <input type="file" accept="image/*" style="margin-top:6px;" onchange="setBankQrImage(event)" />
+        </div>
       </div>
       <div class="row no-print" style="margin-top:10px;">
         <button class="btn btn-orange" onclick="openUpiPayment()">Pay via UPI</button>
         <button class="btn btn-green" onclick="recordBankHistory()">Save to History</button>
-        <button class="btn btn-light" onclick="guardedPrint('bank')">Print Out</button>
+        <button class="btn btn-light" onclick="guardedPrint()">Print Out</button>
         <button class="btn btn-light" onclick="shareText(getSectionText('bank'))">Share</button>
       </div>
     </div>
@@ -377,20 +380,23 @@
 
 </div>
 
-<!-- LOGIN MODAL (Google / Email+Mobile+Password + OTP) -->
+<!-- SIGN UP / LOGIN MODAL (Google + Gmail ID + Photo + OTP) -->
 <div class="modal-backdrop" id="authModal">
   <div class="modal-box">
-    <h3>Login (Required for Print Out)</h3>
-    <button class="btn" style="width:100%; margin-bottom:10px;" onclick="loginGoogle()">Continue with Google</button>
+    <h3>Sign Up / Login (Google & Gmail ID + Photo)</h3>
+    <button class="btn" style="width:100%; margin-bottom:10px;" onclick="loginGoogle()">Sign Up / Login with Google</button>
     <hr />
-    <label>Email or Mobile</label><input id="authContact" placeholder="email or mobile" />
-    <label style="margin-top:6px;">Password</label><input type="password" id="authPass" placeholder="password" />
+    <label>Full Name</label><input id="authName" placeholder="Aapka naam" />
+    <label style="margin-top:6px;">Gmail ID (Email)</label><input id="authGmail" type="email" placeholder="example@gmail.com" />
+    <label style="margin-top:6px;">Password</label><input id="authPass" type="password" placeholder="Password" />
+    <label style="margin-top:6px;">Profile Photo (Photo ke dwara)</label><input id="authPhoto" type="file" accept="image/*" />
     <div class="row" style="margin-top:8px;">
       <button class="btn btn-light" onclick="sendOtp()">Send OTP</button>
       <input id="authOtp" placeholder="Enter OTP" style="width:110px;" />
     </div>
     <div class="row" style="margin-top:10px;">
-      <button class="btn btn-green" onclick="verifyAndLogin()">Verify & Login</button>
+      <button class="btn btn-green" onclick="verifyAndLogin()">Sign Up / Login</button>
+      <button class="btn btn-light" onclick="logoutUser()">Logout</button>
       <button class="btn btn-light" onclick="closeModal('authModal')">Close</button>
     </div>
   </div>
@@ -461,6 +467,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA9TIEtIYwDutkw35CFUZFyRd01a6g8wnc",
@@ -474,6 +481,22 @@
 
   const app = initializeApp(firebaseConfig);
   getAnalytics(app);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  window.loginGoogle = async function () {
+    try {
+      const res = await signInWithPopup(auth, googleProvider);
+      const u = res.user;
+      window.setLoggedInUser({
+        name: u.displayName || "Google User",
+        contact: u.email || u.uid,
+        photo: u.photoURL || ""
+      });
+    } catch (err) {
+      alert("Google Sign-In error: " + (err.message || err.code));
+    }
+  };
 </script>
 
 <script>
@@ -481,10 +504,11 @@
   let currentLang = "hi";
   let currentSubCat = "ration";
   let generatedOtp = "";
-  let currentUser = JSON.parse(localStorage.getItem("gdb_user") || "null");
+  window.currentUser = JSON.parse(localStorage.getItem("gdb_user") || "null");
 
   let state = JSON.parse(localStorage.getItem("gdb_state") || "null") || {
     location: "",
+    bankQrPhoto: "",
     items: [
       { id: 1, name: "Chawal", cat: "ration", rate: 45, mrp: 52, unit: "weight", photo: "" },
       { id: 2, name: "Aata", cat: "ration", rate: 36, mrp: 42, unit: "weight", photo: "" },
@@ -501,19 +525,17 @@
     bank: [],
     complaints: [],
     groups: [],
-    users: [{ name: "Demo User", contact: "user@example.com", blocked: false }]
+    users: [{ name: "Demo User", contact: "demo@gmail.com", photo: "", blocked: false }]
   };
 
   function persist() {
     localStorage.setItem("gdb_state", JSON.stringify(state));
-    if (currentUser) localStorage.setItem("gdb_user", JSON.stringify(currentUser));
+    if (window.currentUser) localStorage.setItem("gdb_user", JSON.stringify(window.currentUser));
+    else localStorage.removeItem("gdb_user");
     renderAll();
   }
 
-  function toggleMenu() {
-    document.getElementById("menuDrawer").classList.toggle("open");
-  }
-
+  function toggleMenu() { document.getElementById("menuDrawer").classList.toggle("open"); }
   function toggleLang() {
     currentLang = currentLang === "hi" ? "en" : "hi";
     document.getElementById("langBtn").textContent = currentLang === "hi" ? "English / हिंदी" : "हिंदी / English";
@@ -537,39 +559,68 @@
 
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
   function openAuthModal() { openModal("authModal"); }
-  function loginGoogle() {
-    currentUser = { name: "Google User", contact: "google.user@gmail.com", blocked: false };
-    ensureUserInList(currentUser);
+
+  function ensureUserInList(u) {
+    const idx = state.users.findIndex(x => x.contact === u.contact);
+    if (idx === -1) state.users.push({ ...u, blocked: false });
+    else state.users[idx] = { ...state.users[idx], ...u };
+  }
+
+  window.setLoggedInUser = function(u) {
+    const existing = state.users.find(x => x.contact === u.contact);
+    if (existing && existing.blocked) {
+      alert("Yeh account Owner dwara block kiya gaya hai.");
+      return;
+    }
+    window.currentUser = { ...u, blocked: false };
+    ensureUserInList(window.currentUser);
+    persist();
+    closeModal("authModal");
+  };
+
+  function logoutUser() {
+    window.currentUser = null;
     persist();
     closeModal("authModal");
   }
+
   function sendOtp() {
     generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
     alert("OTP: " + generatedOtp);
   }
+
   function verifyAndLogin() {
-    const contact = document.getElementById("authContact").value.trim();
+    const name = document.getElementById("authName").value.trim();
+    const gmail = document.getElementById("authGmail").value.trim();
     const otp = document.getElementById("authOtp").value.trim();
-    if (!contact) return alert("Email ya Mobile daalein");
+    const file = document.getElementById("authPhoto").files[0];
+
+    if (!gmail) return alert("Gmail ID daalein");
     if (!generatedOtp || otp !== generatedOtp) return alert("Sahi OTP daalein");
-    currentUser = { name: contact, contact, blocked: false };
-    ensureUserInList(currentUser);
-    persist();
-    closeModal("authModal");
-  }
-  function ensureUserInList(u) {
-    if (!state.users.some(x => x.contact === u.contact)) state.users.push(u);
+
+    const finish = (photoData) => {
+      window.setLoggedInUser({
+        name: name || gmail.split("@")[0],
+        contact: gmail,
+        photo: photoData || ""
+      });
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => finish(reader.result);
+      reader.readAsDataURL(file);
+    } else finish("");
   }
 
   function isUserAllowedForPrint() {
-    if (!currentUser) {
-      alert("Print Out ke liye pehle Login karein.");
+    if (!window.currentUser) {
+      alert("Print Out ke liye pehle Sign Up / Login karein.");
       openAuthModal();
       return false;
     }
-    const found = state.users.find(x => x.contact === currentUser.contact);
+    const found = state.users.find(x => x.contact === window.currentUser.contact);
     if (found && found.blocked) {
       alert("Aapka account Owner dwara block kiya gaya hai.");
       return false;
@@ -577,9 +628,26 @@
     return true;
   }
 
-  function guardedPrint(tag) {
+  function guardedPrint() {
     if (!isUserAllowedForPrint()) return;
     window.print();
+  }
+
+  function printSingleLoan(id) {
+    if (!isUserAllowedForPrint()) return;
+    const loan = state.loans.find(x => x.id === id);
+    if (!loan) return;
+    const w = window.open("", "_blank");
+    if (!w) return window.print();
+    const bal = Math.max(0, loan.amount - loan.paid);
+    w.document.write(`
+      <h2>Giyan digital book — Loan Receipt</h2>
+      <p><b>Type:</b> ${loan.type}</p>
+      <p><b>Borrower:</b> ${loan.borrower} | <b>Mobile:</b> ${loan.mobile || "-"}</p>
+      <p><b>Address:</b> ${loan.address || "-"} | <b>Location:</b> ${loan.location || "-"}</p>
+      <p><b>Total:</b> ₹${loan.amount} | <b>Paid:</b> ₹${loan.paid} | <b>Bakaya:</b> ₹${bal} | <b>EMI:</b> ₹${loan.emi}</p>
+      <script>window.print();<\/script>
+    `);
   }
 
   function switchTab(tab, btn) {
@@ -645,15 +713,7 @@
   function addToCart(id) {
     const item = state.items.find(x => x.id === id);
     if (!item) return;
-    state.cart.push({
-      cid: Date.now() + Math.random(),
-      name: item.name,
-      rate: item.rate,
-      unit: item.unit,
-      kg: 1,
-      gram: 0,
-      qty: 1
-    });
+    state.cart.push({ cid: Date.now() + Math.random(), name: item.name, rate: item.rate, unit: item.unit, kg: 1, gram: 0, qty: 1 });
     persist();
   }
 
@@ -664,26 +724,16 @@
     persist();
   }
 
-  function removeCartItem(cid) {
-    state.cart = state.cart.filter(x => x.cid !== cid);
-    persist();
-  }
-
-  function clearCart() {
-    state.cart = [];
-    persist();
-  }
+  function removeCartItem(cid) { state.cart = state.cart.filter(x => x.cid !== cid); persist(); }
+  function clearCart() { state.cart = []; persist(); }
 
   function getCartItemTotal(c) {
-    if (c.unit === "weight") {
-      const totalKg = (c.kg || 0) + ((c.gram || 0) / 1000);
-      return totalKg * c.rate;
-    }
+    if (c.unit === "weight") return ((c.kg || 0) + ((c.gram || 0) / 1000)) * c.rate;
     return (c.qty || 0) * c.rate;
   }
 
   function getCartSummaryText() {
-    let lines = state.cart.map(c =>
+    const lines = state.cart.map(c =>
       c.unit === "weight"
         ? `${c.name} (${c.kg}kg ${c.gram}g) = ₹${getCartItemTotal(c).toFixed(2)}`
         : `${c.name} (${c.qty} qty) = ₹${getCartItemTotal(c).toFixed(2)}`
@@ -737,10 +787,7 @@
     persist();
   }
 
-  function removeLoan(id) {
-    state.loans = state.loans.filter(x => x.id !== id);
-    persist();
-  }
+  function removeLoan(id) { state.loans = state.loans.filter(x => x.id !== id); persist(); }
 
   function getLoansText() {
     return state.loans.map(l => `${l.type} | ${l.borrower} | Total: ₹${l.amount} | Paid: ₹${l.paid} | Bakaya: ₹${Math.max(0, l.amount - l.paid)}`).join("\n");
@@ -781,27 +828,37 @@
     persist();
   }
 
-  function deleteSimpleEntry(type, id) {
-    state[type] = state[type].filter(x => x.id !== id);
-    persist();
-  }
+  function deleteSimpleEntry(type, id) { state[type] = state[type].filter(x => x.id !== id); persist(); }
+  function getSectionText(type) { return JSON.stringify(state[type], null, 2); }
 
-  function getSectionText(type) {
-    return JSON.stringify(state[type], null, 2);
+  function setBankQrImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.bankQrPhoto = reader.result;
+      persist();
+    };
+    reader.readAsDataURL(file);
   }
 
   function updateBankView() {
     const m = document.getElementById("bankMethod").value;
-    document.getElementById("bankQrBox").innerHTML =
-      m === "UPI"
-        ? `<strong>UPI ID:</strong> raja0745@ptypes | <strong>QR / Scanner Ready</strong>`
-        : `<strong>Credit Card Payment Mode Selected</strong>`;
+    const qrImg = document.getElementById("bankQrImg");
+    if (state.bankQrPhoto) {
+      qrImg.src = state.bankQrPhoto;
+      qrImg.style.display = "block";
+    } else {
+      qrImg.style.display = "none";
+    }
+    if (m === "Credit Card") {
+      alert("Credit Card mode active");
+    }
   }
 
   function openUpiPayment() {
     const amt = document.getElementById("bankAmount").value || "0";
-    const uri = `upi://pay?pa=raja0745@ptypes&pn=Raja%20Babu&am=${encodeURIComponent(amt)}&cu=INR`;
-    window.location.href = uri;
+    window.location.href = `upi://pay?pa=raja0745@ptypes&pn=Raja%20Babu&am=${encodeURIComponent(amt)}&cu=INR`;
   }
 
   function recordBankHistory() {
@@ -816,8 +873,7 @@
   }
 
   function handleGlobalSearch() {
-    const q = document.getElementById("globalSearch").value.toLowerCase().trim();
-    renderCatalogue(q);
+    renderCatalogue(document.getElementById("globalSearch").value.toLowerCase().trim());
   }
 
   function startVoiceSearch() {
@@ -839,28 +895,10 @@
     const reader = new FileReader();
     reader.onload = () => {
       if (target === "ration") {
-        state.items.push({
-          id: Date.now(),
-          name: "Scanned Ration (" + file.name + ")",
-          cat: "ration",
-          rate: 0,
-          mrp: 0,
-          unit: "qty",
-          photo: reader.result
-        });
+        state.items.push({ id: Date.now(), name: "Scanned (" + file.name + ")", cat: "ration", rate: 0, mrp: 0, unit: "qty", photo: reader.result });
         alert("Scanned item Ration mein add ho gaya.");
       } else {
-        state.loans.push({
-          id: Date.now(),
-          type: "Scanned Loan Doc",
-          borrower: file.name,
-          mobile: "",
-          address: "",
-          location: state.location,
-          amount: 0,
-          paid: 0,
-          emi: 0
-        });
+        state.loans.push({ id: Date.now(), type: "Scanned Loan Doc", borrower: file.name, mobile: "", address: "", location: state.location, amount: 0, paid: 0, emi: 0 });
         alert("Scanned document Loan mein add ho gaya.");
       }
       persist();
@@ -922,9 +960,15 @@
 
   function renderOwnerPanel() {
     const usersHtml = state.users.map((u, idx) => `
-      <div style="border-bottom:1px solid #eee; padding:6px 0; display:flex; justify-content:space-between; gap:6px;">
-        <span>${u.name} (${u.contact}) - <b>${u.blocked ? "Blocked" : "Active"}</b></span>
-        <button class="btn btn-light" onclick="toggleBlockUser(${idx})">${u.blocked ? "Unblock" : "Block"}</button>
+      <div style="border-bottom:1px solid #eee; padding:6px 0; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="user-chip">
+          ${u.photo ? `<img class="user-avatar" src="${u.photo}" alt="" />` : ""}
+          ${u.name} (${u.contact}) - <b>${u.blocked ? "Blocked" : "Active"}</b>
+        </span>
+        <div class="row">
+          <button class="btn btn-light" onclick="toggleBlockUser(${idx})">${u.blocked ? "Unblock" : "Block"}</button>
+          <button class="btn btn-red" onclick="removeOwnerUser(${idx})">Remove</button>
+        </div>
       </div>
     `).join("");
 
@@ -945,6 +989,16 @@
 
   window.toggleBlockUser = function(idx) {
     state.users[idx].blocked = !state.users[idx].blocked;
+    persist();
+    renderOwnerPanel();
+  };
+
+  window.removeOwnerUser = function(idx) {
+    const target = state.users[idx];
+    state.users.splice(idx, 1);
+    if (window.currentUser && target && window.currentUser.contact === target.contact) {
+      window.currentUser = null;
+    }
     persist();
     renderOwnerPanel();
   };
@@ -970,7 +1024,7 @@
     grid.innerHTML = list.map(i => `
       <div class="mini-card">
         <div>
-          ${i.photo ? `<img src="${i.photo}" alt="${i.name}" />` : `<div style="height:68px; background:#eef2ff; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px;">${i.cat.toUpperCase()}</div>`}
+          ${i.photo ? `<img src="${i.photo}" alt="${i.name}" />` : `<div style="height:84px; background:#eef2ff; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px;">${i.cat.toUpperCase()}</div>`}
           <p class="mini-title">${i.name}</p>
           <span class="mini-price">₹${i.rate}</span> <span class="mini-mrp">₹${i.mrp}</span>
         </div>
@@ -1025,7 +1079,7 @@
             <button class="btn btn-light" onclick="adjustLoan(${l.id}, -500)">-500</button>
             <button class="btn btn-light" onclick="reduceEmi(${l.id})">EMI -100</button>
             <button class="btn btn-light" onclick="editLoan(${l.id})">Edit</button>
-            <button class="btn btn-orange" onclick="guardedPrint('singleLoan')">Print Loan</button>
+            <button class="btn btn-orange" onclick="printSingleLoan(${l.id})">Print Loan</button>
             <button class="btn btn-red" onclick="removeLoan(${l.id})">Remove</button>
           </div>
         </div>
@@ -1062,26 +1116,29 @@
 
   function renderAll() {
     document.getElementById("locDisplay").textContent = "Location: " + (state.location || "Not set");
-    document.getElementById("userStatusDisplay").textContent = currentUser
-      ? `Logged in: ${currentUser.name}`
-      : "Status: Guest (Login required for Print Out)";
+    const statusEl = document.getElementById("userStatusDisplay");
+    if (window.currentUser) {
+      statusEl.innerHTML = `<span class="user-chip">${window.currentUser.photo ? `<img class="user-avatar" src="${window.currentUser.photo}" alt="" />` : ""}Logged in: ${window.currentUser.name} (${window.currentUser.contact})</span>`;
+    } else {
+      statusEl.textContent = "Status: Guest (Login required for Print Out)";
+    }
+    updateBankView();
     renderCatalogue(document.getElementById("globalSearch").value.toLowerCase().trim());
     renderCart();
     renderLoans();
     renderSimpleLists();
   }
 
-  // Expose handlers to inline attributes
   Object.assign(window, {
     toggleMenu, toggleLang, detectLocation, fillLoanLocation, openModal, closeModal,
-    openAuthModal, loginGoogle, sendOtp, verifyAndLogin, guardedPrint, switchTab,
-    switchSubCat, toggleAddItemBox, addCatalogItem, editCatalogItem, removeCatalogItem,
-    addToCart, updateCartItem, removeCartItem, clearCart, getCartSummaryText,
-    addLoanEntry, adjustLoan, reduceEmi, editLoan, removeLoan, getLoansText,
-    addSimpleEntry, deleteSimpleEntry, getSectionText, updateBankView, openUpiPayment,
-    recordBankHistory, handleGlobalSearch, startVoiceSearch, handleCameraScan,
-    submitComplaint, addGroup, askAi, startAiVoice, openOwnerPinModal, shareText,
-    copyText, saveCurrentData
+    openAuthModal, sendOtp, verifyAndLogin, logoutUser, guardedPrint, printSingleLoan,
+    switchTab, switchSubCat, toggleAddItemBox, addCatalogItem, editCatalogItem,
+    removeCatalogItem, addToCart, updateCartItem, removeCartItem, clearCart,
+    getCartSummaryText, addLoanEntry, adjustLoan, reduceEmi, editLoan, removeLoan,
+    getLoansText, addSimpleEntry, deleteSimpleEntry, getSectionText, setBankQrImage,
+    updateBankView, openUpiPayment, recordBankHistory, handleGlobalSearch,
+    startVoiceSearch, handleCameraScan, submitComplaint, addGroup, askAi,
+    startAiVoice, openOwnerPinModal, shareText, copyText, saveCurrentData
   });
 
   renderAll();

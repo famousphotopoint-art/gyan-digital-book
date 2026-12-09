@@ -1142,6 +1142,39 @@
   });
 
   renderAll();
-</script>
+</script> import { initializeApp } from "firebase/app";
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+
+// 1. Firebase Configuration (Apne Firebase console se copy karein)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "giyan-digital-book.firebaseapp.com",
+  projectId: "giyan-digital-book",
+  // baki config details...
+};
+
+// Firebase initialize karein
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// 2. HTML Login Button ko select karein
+const loginButton = document.getElementById("my-login-button");
+
+// 3. Button Click Event par Sign-In trigger karein
+loginButton.addEventListener("click", () => {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      // Safal login hone par user ki details yahan milengi
+      const user = result.user;
+      console.log("Login Successful!", user.displayName);
+      alert(`Welcome, ${user.displayName}!`);
+    })
+    .catch((error) => {
+      // Agar koi error aata hai to handle karein
+      console.error("Login failed:", error.message);
+    });
+});
+
 </body>
 </html>
